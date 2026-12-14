@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Paste a GitHub Actions workflow or a cron expression and get instant audit findings. Runs entirely in your browser.">
+<title>ActionGuard - GitHub Actions &amp; Cron Auditor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header">
+  <h1>ActionGuard <span class="sub">GitHub Actions &amp; Cron Auditor</span></h1>
+  <p class="privacy" id="privacy-note">100% local: your YAML and cron text never leave this page. The page cannot make network requests (<code>connect-src 'none'</code>).</p>
+</header>
+
+<main>
+  <div class="tabs" role="tablist" aria-label="Tools">
+    <button id="tab-audit" class="tab active" role="tab" aria-selected="true" aria-controls="panel-audit" type="button">Workflow Auditor</button>
+    <button id="tab-cron" class="tab" role="tab" aria-selected="false" aria-controls="panel-cron" type="button">Cron Debugger</button>
+  </div>
+
+  <section id="panel-audit" class="panel" role="tabpanel" aria-labelledby="tab-audit">
+    <div class="row">
+      <span class="label">Samples:</span>
+      <button class="chip" type="button" data-preset="clean">Clean Production CI</button>
+      <button class="chip" type="button" data-preset="vulnerable">Vulnerable PR Workflow</button>
+      <button class="chip" type="button" data-preset="broken">Multi-Doc / Broken Cron</button>
+    </div>
+    <label class="label" for="yaml-input">Paste a <code>.github/workflows/*.yml</code> file</label>
+    <textarea id="yaml-input" spellcheck="false" autocomplete="off" rows="16" placeholder="name: CI&#10;on: push&#10;jobs: ..."></textarea>
+    <p id="size-note" class="note" hidden></p>
+
+    <div class="summary" aria-live="polite">
+      <span id="badge-error" class="badge error">0 Errors</span>
+      <span id="badge-warning" class="badge warning">0 Warnings</span>
+      <span id="badge-info" class="badge info">0 Info</span>
+      <span id="summary-text" class="summary-text"></span>
+    </div>
+
+    <table id="findings-table" class="findings">
+      <caption class="sr-only">Audit findings</caption>
+      <thead><tr><th>Line</th><th>Severity</th><th>Rule</th><th>Finding and fix</th></tr></thead>
+      <tbody id="findings-body"></tbody>
+    </table>
+    <p id="findings-empty" class="empty" hidden></p>
+
+    <h2>Export</h2>
+    <div class="row">
+      <button id="btn-copy-md" class="btn" type="button">Copy Markdown</button>
+      <button id="btn-download-md" class="btn" type="button">Download Markdown</button>
+      <button id="btn-download-json" class="btn" type="button">Download JSON</button>
+      <span id="export-status" class="note" role="status"></span>
+    </div>
+    <pre id="md-preview" class="preview" aria-label="Markdown report preview"></pre>
+  </section>
+
+  <section id="panel-cron" class="panel" role="tabpanel" aria-labelledby="tab-cron" hidden>
+    <div class="row">
+      <span class="label">Presets:</span>
+      <button class="chip" type="button" data-cron="0 0 */2 * *">0 0 */2 * *</button>
+      <button class="chip" type="button" data-cron="0 9 * * MON-FRI">0 9 * * MON-FRI</button>
+      <button class="chip" type="button" data-cron="0 0 29 2 *">0 0 29 2 *</button>
+      <button class="chip" type="button" data-cron="*/1 * * * *">*/1 * * * *</button>
+    </div>
+    <label class="label" for="cron-input">5-field cron expression (minute hour day-of-month month day-of-week)</label>
+    <input id="cron-input" type="text" spellcheck="false" autocomplete="off" value="0 0 */2 * *">
+    <p id="cron-status" class="status" aria-live="polite"></p>
+    <p id="cron-explain" class="explain"></p>
+    <ul id="cron-warnings" class="warn-list"></ul>
+    <h2>Next 5 runs (UTC)</h2>
+    <ol id="cron-next" class="runs"></ol>
+    <p class="note">GitHub Actions evaluates schedules in UTC and supports an interval of 5 minutes or more. If both day-of-month and day-of-week are restricted, either may match.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p id="footer-local"><strong>Local only.</strong> Analysis runs in your browser with a purpose-built YAML subset reader and a 5-field cron engine. Nothing is uploaded, stored or tracked.</p>
+  <p id="footer-ai"><strong>AI-assisted:</strong> this tool and its tests were developed with AI assistance. Review findings before acting on them; they are advice, not a guarantee.</p>
+  <p id="footer-source">Source and issues: <a href="https://github.com/loaitayem/actionguard-ci-lint" rel="noopener">github.com/loaitayem/actionguard-ci-lint</a> (MIT licensed).</p>
+  <p id="footer-vscode"><strong>ActionGuard for VS Code</strong> runs the same 15 rules as you type. Free: offline diagnostics and the cron explainer. Pro ($19, one-time): workspace-wide audit with health score, safe auto-fix diff preview, and SARIF / Markdown / CSV export. VS Code extension packaging ready - Marketplace listing link will be added upon release.</p>
+</footer>
+
+<script src="./core-bundle.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
