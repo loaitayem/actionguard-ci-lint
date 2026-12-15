@@ -283,7 +283,11 @@ async function runMount(cdp, url, label, state) {
   const xss = await cdp.evaluate(FLOWS.xss);
   assert.equal(xss.pwned, 0, 'script executed from untrusted input');
   assert.equal(xss.imgs, 0, 'untrusted <img> became a DOM element');
-  assert.deepEqual(xss.links, ['https://github.com/loaitayem/actionguard-ci-lint']);
+  assert.deepEqual(xss.links, [
+    'https://github.com/loaitayem/actionguard-ci-lint',
+    'https://loaitayem.github.io/guardsuite-cli/',
+    'https://loaitayem.itch.io/guardsuite-cli',
+  ]);
   assert.equal(xss.shown, true, 'payload should be shown as plain text');
   assert.match(xss.cronStatus, /^Invalid: /);
   ok('flow-6-xss-payload-rendered-as-text');

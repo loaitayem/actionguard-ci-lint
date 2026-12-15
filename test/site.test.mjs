@@ -8,6 +8,8 @@ import { fileURLToPath } from 'node:url';
 import { buildBundle, findCoreDir } from '../scripts/bundle-core.mjs';
 import { scan } from '../scripts/hygiene.mjs';
 
+const GUARDSUITE_ANCHOR = /<a href="https:\/\/loaitayem\.(?:github\.io\/guardsuite-cli\/|itch\.io\/guardsuite-cli)" rel="noopener">/g;
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
 const core = require('../core-bundle.js');
@@ -238,11 +240,11 @@ test('page: zero HTML-injection sinks and zero dynamic code in shipped code', ()
   assert.ok(appJs.includes('textContent') && appJs.includes('createElement'));
 });
 
-test('page: no network APIs and no external resources (only the footer source link leaves the page)', () => {
+test('page: no network APIs and no external resources (only approved links leave the page)', () => {
   assert.equal(/\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|EventSource|importScripts/.test(appJs + bundleJs), false);
   const css = read('style.css');
   assert.equal(/url\s*\(\s*['"]?https?:|@import/i.test(css), false);
-  const external = [...html.matchAll(/\b(?:src|href|action)="(https?:\/\/[^"]+)"/g)].map((m) => m[1]);
+  const external = [...html.replace(GUARDSUITE_ANCHOR, '<a>').matchAll(/\b(?:src|href|action)="(https?:\/\/[^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(external, ['https://github.com/loaitayem/actionguard-ci-lint']);
   assert.equal(/<(?:script|link|img|iframe|form)\b[^>]*\b(?:src|href|action)="https?:/i.test(html), false);
 });
@@ -271,4 +273,14 @@ test('repo: hygiene is clean, no node_modules, no package.json dependencies, fol
   assert.equal(fs.existsSync(path.join(ROOT, 'node_modules')), false);
   assert.equal(fs.existsSync(path.join(ROOT, 'package.json')), false);
   assert.ok(bytes < 180 * 1024, `bytes=${bytes}`);
+});
+
+test('footer shows one GuardSuite line with two ordinary links', () => {
+  const footer = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1] ?? '';
+  const line = [
+    '<p>Part of GuardSuite: six offline audits for a repository.',
+    '<a href="https://loaitayem.github.io/guardsuite-cli/" rel="noopener">Free playground</a>.',
+    '<a href="https://loaitayem.itch.io/guardsuite-cli" rel="noopener">Pro command line tool, $29 one-time</a>.</p>',
+  ].join(' ');
+  assert.equal(footer.replace(/\s+/g, ' ').split(line).length - 1, 1);
 });
