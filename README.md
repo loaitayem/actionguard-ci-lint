@@ -15,7 +15,7 @@ The free extension shows all 15 rules as squiggles while you edit a workflow, ex
 - fix previews as exact diffs (`timeout-minutes`, `permissions: contents: read`, `concurrency`, `::set-output` to `$GITHUB_OUTPUT`); your files are never edited for you;
 - SARIF, Markdown and CSV exports.
 
-[Install ActionGuard from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=loaitayem.actionguard-ci-lint) · [Buy Pro ($19, one-time)](https://buy.polar.sh/polar_cl_FLS6lJjnZHGLhjezG6f6PQM0hrVZBP781RxwQ001ngA). Pro activation needs extension version 1.0.2 or later: run **ActionGuard: Activate / Manage Pro License** and paste the key from your receipt. The only network call Pro makes is the license check with Polar.
+[Install ActionGuard from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=loaitayem.actionguard-ci-lint) · [Buy Pro ($19, one-time)](https://buy.polar.sh/polar_cl_FLS6lJjnZHGLhjezG6f6PQM0hrVZBP781RxwQ001ngA). Pro activation needs extension version 1.0.2 or later; until the Marketplace shows it, install the [1.0.2 file from Releases](https://github.com/loaitayem/actionguard-ci-lint/releases/tag/v1.0.2) with Install from VSIX. Then run **ActionGuard: Activate / Manage Pro License** and paste the key from your receipt. The only network call Pro makes is the license check with Polar.
 
 ## What it does
 
