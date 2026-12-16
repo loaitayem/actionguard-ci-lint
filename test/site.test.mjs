@@ -9,6 +9,7 @@ import { buildBundle, findCoreDir } from '../scripts/bundle-core.mjs';
 import { scan } from '../scripts/hygiene.mjs';
 
 const GUARDSUITE_ANCHOR = /<a href="https:\/\/loaitayem\.(?:github\.io\/guardsuite-cli\/|itch\.io\/guardsuite-cli)" rel="noopener">/g;
+const PRO_ANCHOR = /<a href="(?:https:\/\/marketplace\.visualstudio\.com\/items\?itemName=loaitayem\.actionguard\-ci\-lint|https:\/\/buy\.polar\.sh\/polar_cl_FLS6lJjnZHGLhjezG6f6PQM0hrVZBP781RxwQ001ngA|https:\/\/github\.com\/loaitayem\/actionguard\-ci\-lint\/releases\/tag\/v1\.0\.2)" rel="noopener">/g;
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
@@ -244,17 +245,17 @@ test('page: no network APIs and no external resources (only approved links leave
   assert.equal(/\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|EventSource|importScripts/.test(appJs + bundleJs), false);
   const css = read('style.css');
   assert.equal(/url\s*\(\s*['"]?https?:|@import/i.test(css), false);
-  const external = [...html.replace(GUARDSUITE_ANCHOR, '<a>').matchAll(/\b(?:src|href|action)="(https?:\/\/[^"]+)"/g)].map((m) => m[1]);
+  const external = [...html.replace(GUARDSUITE_ANCHOR, '<a>').replace(PRO_ANCHOR, '<a>').matchAll(/\b(?:src|href|action)="(https?:\/\/[^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(external, ['https://github.com/loaitayem/actionguard-ci-lint']);
   assert.equal(/<(?:script|link|img|iframe|form)\b[^>]*\b(?:src|href|action)="https?:/i.test(html), false);
 });
 
-test('page: footer is truthful: local-only claim, AI disclosure, MIT repo link, no invented store URLs', () => {
+test('page: footer is truthful: local-only claim, AI disclosure, MIT repo link, real store URLs only', () => {
   assert.match(html, /100% local/);
   assert.match(html, /AI-assisted/);
-  assert.match(html, /Marketplace listing link will be added upon release/);
+  assert.match(html, /https:\/\/marketplace\.visualstudio\.com\/items\?itemName=loaitayem\.actionguard\-ci\-lint/);
   assert.match(html, /\$19/);
-  assert.equal(/marketplace\.visualstudio\.com|polar\.sh|buy\.polar/i.test(html + read('README.md')), false);
+  assert.match(html, /https:\/\/buy\.polar\.sh\/polar_cl_FLS6lJjnZHGLhjezG6f6PQM0hrVZBP781RxwQ001ngA/);
 });
 
 test('repo: README documents all rules AG-000..AG-015, the live demo link, MIT and AI disclosure; LICENSE is MIT', () => {
