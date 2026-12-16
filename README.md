@@ -6,6 +6,17 @@ Paste a `.github/workflows/*.yml` file or a 5-field cron expression and get inst
 
 This is the try-before-you-install companion to the ActionGuard VS Code extension. The browser demo and the extension share the same audit core (the same parser, cron engine and rule set).
 
+## In VS Code: free and Pro
+
+The free extension shows all 15 rules as squiggles while you edit a workflow, explains any `cron:` line in plain English with its next five UTC runs, and never contacts a server.
+
+**ActionGuard Pro, $19 once** adds the repository-wide view:
+- one audit over every workflow in the workspace, with a 0 to 100 health score and an estimate of runner minutes at risk (an estimate, not billing data);
+- fix previews as exact diffs (`timeout-minutes`, `permissions: contents: read`, `concurrency`, `::set-output` to `$GITHUB_OUTPUT`); your files are never edited for you;
+- SARIF, Markdown and CSV exports.
+
+[Install ActionGuard from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=loaitayem.actionguard-ci-lint) · [Buy Pro ($19, one-time)](https://buy.polar.sh/polar_cl_FLS6lJjnZHGLhjezG6f6PQM0hrVZBP781RxwQ001ngA). Pro activation needs extension version 1.0.2 or later: run **ActionGuard: Activate / Manage Pro License** and paste the key from your receipt. The only network call Pro makes is the license check with Polar.
+
 ## What it does
 
 - **Workflow Auditor**: 3 one-click samples, live Errors / Warnings / Info counts, a per-line findings table with the fix for each rule, and Markdown (copy or download) and JSON (download) export.
