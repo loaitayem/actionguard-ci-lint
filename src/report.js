@@ -54,7 +54,7 @@ function toMarkdown(result, fileName) {
     }
   }
   out.push('');
-  out.push('Generated locally in the browser by ActionGuard (MIT).');
+  out.push('Generated locally in the browser by ActionGuard.');
   return out.join('\n') + '\n';
 }
 

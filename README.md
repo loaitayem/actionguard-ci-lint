@@ -85,7 +85,7 @@ This project, including its code, tests and documentation, was developed with AI
 
 ## License
 
-MIT. See `LICENSE`.
+Free to use, not to resell. See `LICENSE`.
 
 ## Scan a whole repository
 

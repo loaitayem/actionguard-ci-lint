@@ -250,7 +250,7 @@ test('page: no network APIs and no external resources (only approved links leave
   assert.equal(/<(?:script|link|img|iframe|form)\b[^>]*\b(?:src|href|action)="https?:/i.test(html), false);
 });
 
-test('page: footer is truthful: local-only claim, AI disclosure, MIT repo link, real store URLs only', () => {
+test('page: footer is truthful: local-only claim, AI disclosure, repo link, real store URLs only', () => {
   assert.match(html, /100% local/);
   assert.match(html, /AI-assisted/);
   assert.match(html, /https:\/\/marketplace\.visualstudio\.com\/items\?itemName=loaitayem\.actionguard\-ci\-lint/);
@@ -258,14 +258,14 @@ test('page: footer is truthful: local-only claim, AI disclosure, MIT repo link, 
   assert.match(html, /https:\/\/buy\.polar\.sh\/polar_cl_FLS6lJjnZHGLhjezG6f6PQM0hrVZBP781RxwQ001ngA/);
 });
 
-test('repo: README documents all rules AG-000..AG-015, the live demo link, MIT and AI disclosure; LICENSE is MIT', () => {
+test('repo: README documents all rules AG-000..AG-015, the live demo link, licence and AI disclosure; LICENSE is ours', () => {
   const readme = read('README.md');
   for (let i = 1; i <= 15; i++) assert.ok(readme.includes(`AG-${String(i).padStart(3, '0')}`), `AG-${i}`);
   assert.ok(readme.includes('AG-000'));
   assert.ok(readme.includes('https://loaitayem.github.io/actionguard-ci-lint/'));
   assert.match(readme, /AI-assisted/i);
   assert.match(readme, /first-party/i);
-  assert.match(read('LICENSE'), /^MIT License/);
+  assert.match(read('LICENSE'), /^Free to use, not to resell/);
 });
 
 test('repo: hygiene is clean, no node_modules, no package.json dependencies, folder under 180 KB', () => {
