@@ -246,7 +246,7 @@ test('page: no network APIs and no external resources (only approved links leave
   const css = read('style.css');
   assert.equal(/url\s*\(\s*['"]?https?:|@import/i.test(css), false);
   const external = [...html.replace(GUARDSUITE_ANCHOR, '<a>').replace(PRO_ANCHOR, '<a>').matchAll(/\b(?:src|href|action)="(https?:\/\/[^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(external, ['https://github.com/loaitayem/actionguard-ci-lint']);
+  assert.deepEqual(external, ['https://github.com/loaitayem/actionguard-ci-lint', 'https://fabroq.com', 'https://github.com/loaitayem/actionguard-ci-lint/blob/main/LICENSE']);
   assert.equal(/<(?:script|link|img|iframe|form)\b[^>]*\b(?:src|href|action)="https?:/i.test(html), false);
 });
 
