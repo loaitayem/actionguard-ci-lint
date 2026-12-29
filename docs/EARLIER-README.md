@@ -55,7 +55,7 @@ Silence a finding with `# actionguard-ignore AG-010` on the same line or the lin
 
 ## ActionGuard for VS Code
 
-The extension runs the same 15 rules as you type. **Free**: offline diagnostics and the cron hover explainer. **Pro**: workspace-wide audit with a health score, safe auto-fix diff preview, and SARIF / Markdown / CSV export. VS Code extension packaging is ready; the Marketplace listing link will be added here upon release.
+The extension runs the same 15 rules as you type. **Free**: offline diagnostics and the cron hover explainer. **Pro**: workspace-wide audit with a health score, safe auto-fix diff preview, and SARIF / Markdown / CSV export.
 
 ## Run it locally
 
@@ -93,4 +93,4 @@ Free to use, not to resell. See `LICENSE`.
 
 This check is one of the six engines in GuardSuite: EnvGuard, SpecGuard, ActionGuard, DockerGuard, SQLGuard and KubeGuard, run together offline over a repository with CI gates and HTML, SARIF, CSV and JSON reports. Try the free in-browser playground at https://loaitayem.github.io/guardsuite-cli/
 
-© 2026 FABROQ LLC. Terms of use: see [LICENSE](LICENSE).
+© 2026 FABROQ LLC. Terms of use: see [LICENSE](../LICENSE).
